@@ -1,0 +1,72 @@
+<div class="row">
+    <div class="col-sm-12">
+        
+        <div class="card mb-4">
+            <div class="card-body"
+            [ngClass]="{
+                noavailable:!getmobile.isAvailable
+            }">
+                <div class="row">
+                
+                    <div class="col-md-4">
+                        <div class="img-container">
+                            <img *ngIf="getmobile.image; else noimage"  class="w-100" [src]="getmobile.image " [alt]="getmobile.name" [title]="getmobile.name">
+                           <ng-template #noimage>
+                                <p class="imagepara">No found image</p>
+                           </ng-template>
+                           
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-primary">edit</button>
+                            <button class="btn btn-danger">Delete</button>
+                           </div>
+                    </div>
+                    <div class="col-md-6"> 
+                        <h1>{{getmobile.name}}
+                            <strong class="badge"
+                            [ngClass]="{
+                                'badge-success':getmobile.rating >= 4,
+                                'badge-warning':getmobile.rating>=3 && getmobile.rating <4,
+                                'badge-danger':getmobile.rating <3
+                                 
+                            }"
+                            >{{getmobile.rating}}</strong>
+                        </h1>
+                        <h2>feature</h2>
+                        <ul class="list-group group-flush">
+                            <li class="list-group-item" *ngFor="let feature of getmobile.features">
+                                {{feature}}
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-2">
+                        <h4>{{(getmobile.price * .15) |currency :'INR'}}
+                            </h4>
+                            <strong>
+                                <del>
+                                    {{getmobile.price |currency :'INR' }}
+                                </del>
+                            </strong>
+
+                       
+
+                            <p class="badge-success" *ngIf="getmobile.noOfItems <=10">
+                                only product {{getmobile.noOfItems}}  !!!
+                            </p>
+                       
+                    </div>
+
+                      
+                </div>
+            </div>
+                 <p class="isavailable" *ngIf="!getmobile.isAvailable">
+        product is not Available !!!
+    </p>
+        </div>
+    
+    </div>
+
+   
+</div>
+
+

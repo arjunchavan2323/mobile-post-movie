@@ -1,0 +1,13 @@
+
+
+
+<div class="row" *ngIf="movieArray.length > 0; else nomovie">
+    <div class="col-md-4 mb-4" *ngFor="let movie of movieArray">
+       <app-movie-card [getmovie]="movie"></app-movie-card>
+    </div>
+</div>
+
+
+<ng-template #nomovie>
+<p class="alert alert-danger">no image found</p>
+</ng-template>

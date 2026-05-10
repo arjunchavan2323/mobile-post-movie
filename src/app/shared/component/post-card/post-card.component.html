@@ -1,0 +1,24 @@
+<div class="row">
+    
+
+    
+    <div class="col-sm-4 mb-1" *ngFor="let post of getpost"> 
+      <mat-card class="w-100">
+        <mat-card-title>{{post.title}}</mat-card-title>
+        <mat-card-content>{{post.body}}</mat-card-content>
+        <mat-card-actions class="d-flex justify-content-between">
+            <button mat-raised-button color="primary">
+                <mat-icon>edit</mat-icon>
+            </button>
+   
+
+        
+            <button mat-raised-button color="warn">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+
+</div>
